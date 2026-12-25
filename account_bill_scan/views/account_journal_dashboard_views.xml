@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_journal_dashboard_kanban_view" model="ir.ui.view">
+        <field name="name">account.journal.dashboard.kanban.bill.scan</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <!-- Dagboek met facturen: Upload | Scan | Nieuw -->
+            <xpath expr="//t[@t-name='JournalBodySalePurchase']//div[@t-if='!journal_is_empty']/widget[@name='account_file_uploader']" position="after">
+                <widget name="account_bill_scanner" btnClass="btn btn-secondary ms-1" groups="account.group_account_invoice"/>
+            </xpath>
+            <!-- Leeg dagboek: Upload | Scan -->
+            <xpath expr="//t[@t-name='JournalBodySalePurchase']//div[@t-else='']/widget[@name='account_file_uploader']" position="after">
+                <widget name="account_bill_scanner" btnClass="btn btn-secondary ms-1" groups="account.group_account_invoice"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

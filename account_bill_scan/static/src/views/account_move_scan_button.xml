@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="account_bill_scan.AccountMoveListView.Buttons" t-inherit="account.AccountMoveListView.Buttons" t-inherit-mode="extension">
+        <xpath expr="." position="inside">
+            <BillScanner t-if="showScanButton" context="props.context"/>
+        </xpath>
+    </t>
+
+    <t t-name="account_bill_scan.AccountMoveKanbanView.Buttons" t-inherit="account.AccountMoveKanbanView.Buttons" t-inherit-mode="extension">
+        <xpath expr="." position="inside">
+            <BillScanner t-if="showScanButton" context="props.context"/>
+        </xpath>
+    </t>
+
+</templates>
