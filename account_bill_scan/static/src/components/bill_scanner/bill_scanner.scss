@@ -1,0 +1,21 @@
+.o_bill_scan_page {
+    width: 8rem;
+    height: 11rem;
+    overflow: hidden;
+    background-color: $o-gray-100;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+// Op de dagboekkaart staat "Scan" naast "Upload": houd beide knoppen naast
+// elkaar en breek hun tekst niet af op een smal scherm.
+.o_widget_account_file_uploader:has(+ .o_widget_account_bill_scanner),
+.o_widget_account_bill_scanner {
+    display: inline-block;
+    flex-shrink: 0;
+    white-space: nowrap;
+}

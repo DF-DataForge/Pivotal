@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="account_bill_scan.BillScanner">
+        <div t-if="isVisible" class="d-contents" t-on-click.stop="">
+            <button type="button"
+                    t-att-class="(props.btnClass or 'btn btn-secondary') + ' o_button_scan_bill'"
+                    t-att-disabled="state.busy"
+                    t-on-click.prevent="openCamera">
+                <i class="fa fa-camera me-1"/>Scan
+            </button>
+            <!-- `capture` opent op een telefoon rechtstreeks de camera aan de achterzijde. -->
+            <input type="file"
+                   class="d-none o_bill_scan_input"
+                   accept="image/*"
+                   capture="environment"
+                   t-ref="fileInput"
+                   t-on-change="onFileChange"/>
+        </div>
+    </t>
+
+    <t t-name="account_bill_scan.BillScanDialog">
+        <Dialog title="title" size="'md'">
+            <p class="text-muted">
+                Bestaat het ticket uit meerdere delen? Voeg dan per deel een pagina toe.
+                Alle pagina's komen samen in één factuur.
+            </p>
+            <div class="o_bill_scan_pages d-flex flex-wrap gap-2">
+                <div t-foreach="state.pages" t-as="page" t-key="page_index"
+                     class="o_bill_scan_page position-relative border rounded">
+                    <img t-att-src="page" t-att-alt="'Pagina ' + (page_index + 1)"/>
+                    <span class="o_bill_scan_page_number badge text-bg-secondary position-absolute bottom-0 start-0 m-1"
+                          t-out="page_index + 1"/>
+                    <button type="button"
+                            class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
+                            title="Pagina verwijderen"
+                            t-att-disabled="state.busy"
+                            t-on-click="() => this.removePage(page_index)">
+                        <i class="fa fa-trash"/>
+                    </button>
+                </div>
+            </div>
+            <input type="file"
+                   class="d-none o_bill_scan_input"
+                   accept="image/*"
+                   capture="environment"
+                   t-ref="fileInput"
+                   t-on-change="onFileChange"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary o_bill_scan_confirm"
+                        t-att-disabled="state.busy" t-on-click="confirm">
+                    <i t-if="state.busy" class="fa fa-spinner fa-spin me-1"/>Factuur aanmaken
+                </button>
+                <button type="button" class="btn btn-secondary o_bill_scan_add"
+                        t-att-disabled="state.busy" t-on-click="addPage">
+                    <i class="fa fa-camera me-1"/>Pagina toevoegen
+                </button>
+                <button type="button" class="btn btn-link"
+                        t-att-disabled="state.busy" t-on-click="props.close">
+                    Annuleren
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>
